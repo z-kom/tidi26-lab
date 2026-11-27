@@ -18,18 +18,15 @@ ALGOS = {
 
 
 def gen_worst(m: int, n: int):
-    assert m <= n
-    step = (2 * n) // m 
-    a = [step + 1 for i in range(m)]
+    assert 0 < m <= n
+
     b = [2 * i for i in range(n)]
+    a = [2 * ((i + 1) * n // m) - 1 for i in range(m)]
     
-    if m > 0:
-        a[-1] = b[-1] + 1
-        
     return a, b
 
 
-def bench(fn, a, b, repeats=7):
+def bench(fn, a, b, repeats=31):
     times = []
     for _ in range(repeats):
         t0 = time.perf_counter_ns()
